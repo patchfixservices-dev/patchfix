@@ -1,4 +1,3 @@
-
 (function () {
   // SUPABASE SETTINGS
   var SUPABASE_URL = "https://irckcsgpsrrbqvdicqiv.supabase.co";
