@@ -258,3 +258,8 @@ em { color: var(--coral); font-style: normal; }
     -webkit-animation: patchfix-ticker-move 18s linear infinite !important;
   }
 }
+
+/* Hide mobile bottom action bar on all pages */
+.mobile-cta {
+  display: none !important;
+}
