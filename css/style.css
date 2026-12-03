@@ -204,3 +204,12 @@ em { color: var(--coral); font-style: normal; }
     height: 54px;
   }
 }
+/* PatchFix ticker font styling */
+.patchfix-ticker-text {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #171717;
+}
