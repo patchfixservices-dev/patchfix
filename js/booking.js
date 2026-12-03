@@ -1,12 +1,6 @@
-(function () {
-  // SUPABASE SETTINGS
-  var SUPABASE_URL = "https://irckcsgpsrrbqvdicqiv.supabase.co";
-  var SUPABASE_KEY = "sb_publishable_8diU0fZ9H8nrvkupyyVGrw_a6h7Qz-B";
 
-  // EMAILJS SETTINGS
-  var EMAIL_SERVICE_ID = "PatchFix_Booking_Email";
-  var EMAIL_TEMPLATE_ID = "Booking Notification";
-  var EMAIL_PUBLIC_KEY = "ojPvC5H-PzD6q0WQH";
+(function () {
+  var WHATSAPP_NUMBER = "918248194154";
 
   var state = {
     service: "",
@@ -55,7 +49,9 @@
 
   var preset = new URLSearchParams(location.search).get("service");
 
-  if (preset) select(preset);
+  if (preset) {
+    select(preset);
+  }
 
   function valid() {
     if (state.step === 1) {
@@ -107,165 +103,62 @@
   }
 
   next.addEventListener("click", function () {
-    if (valid()) go(2);
+    if (valid()) {
+      go(2);
+    }
   });
 
   back.addEventListener("click", function () {
     go(1);
   });
 
-  function makeBookingCode() {
-    return "PX-" + Math.random().toString(36).slice(2, 8).toUpperCase();
-  }
-
-  submit.addEventListener("click", async function () {
-    if (!valid() || state.submitting) return;
-
-    state.submitting = true;
-    submit.textContent = "Submitting...";
-    refresh();
-    err.textContent = "";
-
-    var bookingCode = makeBookingCode();
-
-    var booking = {
-      booking_code: bookingCode,
-      status: "pending",
-      service: state.serviceName,
-      specific_service: val("f-specific"),
-      problem: val("f-problem"),
-      customer_name: val("f-name"),
-      phone: val("f-phone"),
-      email: val("f-email") || null,
-      address: val("f-address"),
-      city: val("f-city"),
-      pincode: val("f-pin"),
-      booking_date: val("f-date"),
-      booking_time: val("f-time"),
-      notes: val("f-notes") || null
-    };
-
-    // FIRST: SAVE BOOKING IN SUPABASE
-    try {
-      var response = await fetch(
-        SUPABASE_URL + "/rest/v1/bookings",
-        {
-          method: "POST",
-          headers: {
-            "apikey": SUPABASE_KEY,
-            "Content-Type": "application/json",
-            "Prefer": "return=minimal"
-          },
-          body: JSON.stringify(booking)
-        }
-      );
-
-      if (!response.ok) {
-        var errorText = await response.text();
-        throw new Error(errorText || "Database save failed");
-      }
-    } catch (error) {
-      console.error("Supabase booking error:", error);
-
-      err.textContent =
-        "Booking could not be saved. Please try again or contact PatchFix.";
-
-      state.submitting = false;
-      submit.textContent = "Submit Booking";
-      refresh();
+  submit.addEventListener("click", function () {
+    if (!valid() || state.submitting) {
       return;
     }
 
-    // SECOND: SEND BOOKING EMAIL THROUGH EMAILJS
-    var emailSent = true;
+    state.submitting = true;
+    submit.textContent = "Opening WhatsApp...";
+    refresh();
+    err.textContent = "";
 
-    try {
-      var emailResponse = await fetch(
-        "https://api.emailjs.com/api/v1.0/email/send",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            service_id: EMAIL_SERVICE_ID,
-            template_id: EMAIL_TEMPLATE_ID,
-            user_id: EMAIL_PUBLIC_KEY,
-            template_params: {
-              booking_code: bookingCode,
-              customer_name: val("f-name"),
-              phone: val("f-phone"),
-              customer_email: val("f-email") || "Not provided",
-              service: state.serviceName,
-              specific_service: val("f-specific"),
-              problem: val("f-problem"),
-              address: val("f-address"),
-              city: val("f-city"),
-              pincode: val("f-pin"),
-              booking_date: val("f-date"),
-              booking_time: val("f-time"),
-              notes: val("f-notes") || "None"
-            }
-          })
-        }
-      );
+    var message = [
+      "Hello PatchFix! I would like to book a service.",
+      "",
+      "CUSTOMER DETAILS",
+      "Name: " + val("f-name"),
+      "Phone: " + val("f-phone"),
+      "Email: " + (val("f-email") || "Not provided"),
+      "City: " + val("f-city"),
+      "Pincode: " + val("f-pin"),
+      "",
+      "SERVICE DETAILS",
+      "Service: " + state.serviceName,
+      "Specific Service: " + val("f-specific"),
+      "Problem: " + val("f-problem"),
+      "",
+      "BOOKING SCHEDULE",
+      "Preferred Date: " + val("f-date"),
+      "Preferred Time: " + val("f-time"),
+      "",
+      "ADDRESS",
+      val("f-address"),
+      "",
+      "Additional Notes: " + (val("f-notes") || "None"),
+      "",
+      "Please contact me to confirm this booking.",
+      "",
+      "Thank you!",
+      "PatchFix Customer Booking"
+    ].join("\n");
 
-      if (!emailResponse.ok) {
-        var emailError = await emailResponse.text();
-        throw new Error(emailError || "Email sending failed");
-      }
+    var whatsappURL =
+      "https://wa.me/" +
+      WHATSAPP_NUMBER +
+      "?text=" +
+      encodeURIComponent(message);
 
-    } catch (emailError) {
-      emailSent = false;
-      console.error("EmailJS error:", emailError);
-    }
-
-    // SAVE A COPY IN THE CUSTOMER'S BROWSER
-    var savedBooking = {
-      bookingCode: bookingCode,
-      status: "New",
-      service: state.serviceName,
-      specificService: val("f-specific"),
-      problem: val("f-problem"),
-      fullName: val("f-name"),
-      phone: val("f-phone"),
-      email: val("f-email") || null,
-      address: val("f-address"),
-      city: val("f-city"),
-      pincode: val("f-pin"),
-      preferredDate: val("f-date"),
-      preferredTime: val("f-time"),
-      notes: val("f-notes") || null,
-      createdAt: new Date().toISOString()
-    };
-
-    try {
-      localStorage.setItem(
-        "patchfix_last_booking",
-        JSON.stringify(savedBooking)
-      );
-
-      var all = JSON.parse(
-        localStorage.getItem("patchfix_bookings") || "[]"
-      );
-
-      all.push(savedBooking);
-
-      localStorage.setItem(
-        "patchfix_bookings",
-        JSON.stringify(all)
-      );
-    } catch (storageError) {
-      console.warn("Browser storage unavailable:", storageError);
-    }
-
-    if (!emailSent) {
-      alert(
-        "Your booking was saved successfully, but the email notification could not be sent. Please check the EmailJS settings."
-      );
-    }
-
-    location.href = "booking-confirmation.html";
+    window.location.href = whatsappURL;
   });
 
   refresh();
