@@ -204,12 +204,57 @@ em { color: var(--coral); font-style: normal; }
     height: 54px;
   }
 }
-/* PatchFix ticker font styling */
+/* PATCHFIX TICKER - DESKTOP + MOBILE */
+.patchfix-ticker {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  background: #FDBD00;
+  color: #171717;
+  padding: 11px 0;
+  margin: 0;
+}
+
 .patchfix-ticker-text {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 800;
+  display: inline-block;
+  width: max-content;
+  padding-left: 100%;
+  white-space: nowrap;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
   letter-spacing: 1.2px;
   text-transform: uppercase;
-  color: #171717;
+  color: #171717 !important;
+  animation: patchfix-ticker-move 18s linear infinite !important;
+  -webkit-animation: patchfix-ticker-move 18s linear infinite !important;
+}
+
+@keyframes patchfix-ticker-move {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@-webkit-keyframes patchfix-ticker-move {
+  from {
+    -webkit-transform: translateX(0);
+  }
+  to {
+    -webkit-transform: translateX(-100%);
+  }
+}
+
+@media (max-width: 760px) {
+  .patchfix-ticker-text {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    animation: patchfix-ticker-move 18s linear infinite !important;
+    -webkit-animation: patchfix-ticker-move 18s linear infinite !important;
+  }
 }
