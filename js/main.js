@@ -18,3 +18,31 @@ document.querySelectorAll(".faq-item button").forEach(function (btn) {
     if (!wasOpen) item.classList.add("faq-open");
   });
 });
+
+
+/* PATCHFIX - WHY SECTION SCROLL ANIMATION */
+
+document.addEventListener("DOMContentLoaded", function () {
+  const reasons = document.querySelectorAll(".reveal-reason");
+
+  if (!reasons.length) return;
+
+  if (!("IntersectionObserver" in window)) {
+    reasons.forEach(item => item.classList.add("show-reason"));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show-reason");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.2
+  });
+
+  reasons.forEach(item => observer.observe(item));
+});
+
