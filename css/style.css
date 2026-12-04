@@ -338,9 +338,44 @@ em { color: var(--coral); font-style: normal; }
 }
 
 /* PATCHFIX - RESTORE WHY PATCHFIX POINTS */
-.reason-item.reveal-reason {
-  opacity: 1 !important;
-  transform: none !important;
+
+/* PatchFix - Why Patchfix animation */
+
+.reason-grid.patchfix-why-reveal .reason-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reason-grid.patchfix-why-reveal .reason-item.patchfix-why-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reason-grid.patchfix-why-reveal .reason-item:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+.reason-grid.patchfix-why-reveal .reason-item:nth-child(2) {
+  transition-delay: 0.18s;
+}
+
+.reason-grid.patchfix-why-reveal .reason-item:nth-child(3) {
+  transition-delay: 0.31s;
+}
+
+.reason-grid.patchfix-why-reveal .reason-item:nth-child(4) {
+  transition-delay: 0.44s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reason-grid.patchfix-why-reveal .reason-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 
