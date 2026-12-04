@@ -336,3 +336,9 @@ em { color: var(--coral); font-style: normal; }
     transition: none;
   }
 }
+
+/* PATCHFIX - RESTORE WHY PATCHFIX POINTS */
+.reason-item.reveal-reason {
+  opacity: 1 !important;
+  transform: none !important;
+}
