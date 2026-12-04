@@ -89,3 +89,44 @@ if (document.readyState === "loading") {
 } else {
   initPatchfixProcessAnimation();
 }
+
+
+/* PatchFix - Why Patchfix scroll animation */
+
+function initPatchfixWhyAnimation() {
+  const grid = document.querySelector(
+    ".story-copy .reason-grid"
+  );
+
+  if (!grid) return;
+
+  const items = grid.querySelectorAll(".reason-item");
+
+  if (!items.length) return;
+
+  if (!("IntersectionObserver" in window)) return;
+
+  grid.classList.add("patchfix-why-reveal");
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("patchfix-why-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15
+  });
+
+  items.forEach((item) => observer.observe(item));
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initPatchfixWhyAnimation
+  );
+} else {
+  initPatchfixWhyAnimation();
+}
