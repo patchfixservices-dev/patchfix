@@ -507,3 +507,48 @@ em { color: var(--coral); font-style: normal; }
     flex-direction: column;
   }
 }
+
+
+/* PatchFix - How it works step animation */
+
+#how-it-works .process-step {
+  opacity: 1;
+  transform: none;
+}
+
+#how-it-works.patchfix-process-reveal .process-step {
+  opacity: 0;
+  transform: translate3d(28px, 18px, 0);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#how-it-works.patchfix-process-reveal .process-step.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+#how-it-works.patchfix-process-reveal .process-step:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+#how-it-works.patchfix-process-reveal .process-step:nth-child(2) {
+  transition-delay: 0.18s;
+}
+
+#how-it-works.patchfix-process-reveal .process-step:nth-child(3) {
+  transition-delay: 0.31s;
+}
+
+#how-it-works.patchfix-process-reveal .process-step:nth-child(4) {
+  transition-delay: 0.44s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #how-it-works.patchfix-process-reveal .process-step {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
