@@ -300,43 +300,6 @@ em { color: var(--coral); font-style: normal; }
 }
 
 
-/* PATCHFIX - WHY SECTION ANIMATION */
-
-.reveal-reason {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.reveal-reason.show-reason {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-reason:nth-child(1) {
-  transition-delay: 0.1s;
-}
-
-.reveal-reason:nth-child(2) {
-  transition-delay: 0.25s;
-}
-
-.reveal-reason:nth-child(3) {
-  transition-delay: 0.4s;
-}
-
-.reveal-reason:nth-child(4) {
-  transition-delay: 0.55s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal-reason {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
 /* PATCHFIX - RESTORE WHY PATCHFIX POINTS */
 
 /* PatchFix - Why Patchfix animation */
