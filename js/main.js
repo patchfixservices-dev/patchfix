@@ -46,3 +46,46 @@ document.addEventListener("DOMContentLoaded", function () {
   reasons.forEach(item => observer.observe(item));
 });
 
+
+/* PatchFix - How it works scroll animation */
+
+function initPatchfixProcessAnimation() {
+  const section = document.querySelector("#how-it-works");
+
+  if (!section || !("IntersectionObserver" in window)) {
+    return;
+  }
+
+  const steps = section.querySelectorAll(".process-step");
+
+  if (!steps.length) {
+    return;
+  }
+
+  section.classList.add("patchfix-process-reveal");
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: "0px 0px -35px 0px"
+  });
+
+  steps.forEach((step) => {
+    observer.observe(step);
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initPatchfixProcessAnimation
+  );
+} else {
+  initPatchfixProcessAnimation();
+}
