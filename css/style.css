@@ -342,3 +342,168 @@ em { color: var(--coral); font-style: normal; }
   opacity: 1 !important;
   transform: none !important;
 }
+
+
+/* PATCHFIX ELECTRICAL PAGE IMPROVEMENTS */
+
+.section-intro {
+  max-width: 620px;
+  margin: 12px 0 30px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.electrical-service-grid,
+.electrical-benefit-grid,
+.electrical-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.electrical-service-card,
+.electrical-benefit,
+.electrical-process-grid > div {
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface, #fff);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.electrical-service-card:hover,
+.electrical-benefit:hover,
+.electrical-process-grid > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.07);
+}
+
+.electrical-service-card > span,
+.electrical-benefit > span,
+.electrical-process-grid > div > span {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--coral, #e9a900);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.electrical-service-card h3,
+.electrical-benefit h3,
+.electrical-process-grid h3 {
+  margin: 0 0 10px;
+}
+
+.electrical-service-card p,
+.electrical-benefit p,
+.electrical-process-grid p {
+  margin: 0;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.electrical-service-cta {
+  margin-top: 30px;
+}
+
+.electrical-why {
+  background: var(--surface, #f8f6ef);
+}
+
+.electrical-benefit-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.electrical-process {
+  text-align: left;
+}
+
+.electrical-process > .container > .button {
+  margin-top: 28px;
+}
+
+.electrical-process-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 25px;
+}
+
+.electrical-faq-list {
+  max-width: 850px;
+  margin-top: 28px;
+}
+
+.electrical-faq-list details {
+  padding: 20px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.electrical-faq-list summary {
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.electrical-faq-list details p {
+  margin: 14px 0 0;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.electrical-final-cta {
+  background: #171717;
+  color: #fff;
+}
+
+.electrical-final-cta .kicker {
+  color: #fdbd00;
+}
+
+.electrical-final-cta p:not(.kicker) {
+  max-width: 620px;
+  line-height: 1.8;
+  color: #d1d1d1;
+}
+
+.electrical-final-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.electrical-final-actions .text-link {
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .electrical-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .electrical-benefit-grid,
+  .electrical-process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .electrical-service-grid,
+  .electrical-benefit-grid,
+  .electrical-process-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .electrical-service-card,
+  .electrical-benefit,
+  .electrical-process-grid > div {
+    padding: 21px;
+  }
+
+  .electrical-final-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
